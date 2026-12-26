@@ -24,6 +24,10 @@ func TestGetPressureStats_Mapping(t *testing.T) {
 					Delta3h: &deltaValue,
 					Trend:   "rising",
 				},
+				History: []repository.PressureReading{
+					{Timestamp: now.Add(-time.Hour), PressureMb: 1012.5},
+					{Timestamp: now, PressureMb: 1014},
+				},
 			}, nil
 		},
 	}
@@ -51,6 +55,17 @@ func TestGetPressureStats_Mapping(t *testing.T) {
 	if resp.Stat.Delta_1H != 0 {
 		t.Errorf("expected Delta1h 0 (unset), got %f", resp.Stat.Delta_1H)
 	}
+
+	history := resp.Stat.History
+	if len(history) != 2 {
+		t.Fatalf("expected 2 history readings, got %d", len(history))
+	}
+	if history[0].PressureMb != 1012.5 || history[1].PressureMb != 1014 {
+		t.Errorf("expected history 1012.5 then 1014, got %v", history)
+	}
+	if !history[0].Time.AsTime().Equal(now.Add(-time.Hour)) {
+		t.Errorf("expected first reading at %v, got %v", now.Add(-time.Hour), history[0].Time.AsTime())
+	}
 }
 
 func TestGetAllPressureStats(t *testing.T) {
@@ -74,6 +89,9 @@ func TestGetAllPressureStats(t *testing.T) {
 
 	if len(resp.Stats) != 2 {
 		t.Errorf("expected 2 stats, got %d", len(resp.Stats))
+	}
+	if len(resp.Stats[0].History) != 0 {
+		t.Errorf("expected no history when the doc has none, got %v", resp.Stats[0].History)
 	}
 	if resp.Stats[0].LocationId != "loc-1" || resp.Stats[1].LocationId != "loc-2" {
 		t.Errorf("unexpected location IDs in response")

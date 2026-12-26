@@ -23,15 +23,17 @@ const (
 )
 
 type PressureStat struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	LocationId    string                 `protobuf:"bytes,1,opt,name=location_id,json=locationId,proto3" json:"location_id,omitempty"`
-	LastUpdated   *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=last_updated,json=lastUpdated,proto3" json:"last_updated,omitempty"`
-	Delta_1H      float64                `protobuf:"fixed64,3,opt,name=delta_1h,json=delta1h,proto3" json:"delta_1h,omitempty"`
-	Delta_3H      float64                `protobuf:"fixed64,4,opt,name=delta_3h,json=delta3h,proto3" json:"delta_3h,omitempty"`
-	Delta_6H      float64                `protobuf:"fixed64,5,opt,name=delta_6h,json=delta6h,proto3" json:"delta_6h,omitempty"`
-	Delta_12H     float64                `protobuf:"fixed64,6,opt,name=delta_12h,json=delta12h,proto3" json:"delta_12h,omitempty"`
-	Delta_24H     float64                `protobuf:"fixed64,7,opt,name=delta_24h,json=delta24h,proto3" json:"delta_24h,omitempty"`
-	Trend         string                 `protobuf:"bytes,8,opt,name=trend,proto3" json:"trend,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	LocationId  string                 `protobuf:"bytes,1,opt,name=location_id,json=locationId,proto3" json:"location_id,omitempty"`
+	LastUpdated *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=last_updated,json=lastUpdated,proto3" json:"last_updated,omitempty"`
+	Delta_1H    float64                `protobuf:"fixed64,3,opt,name=delta_1h,json=delta1h,proto3" json:"delta_1h,omitempty"`
+	Delta_3H    float64                `protobuf:"fixed64,4,opt,name=delta_3h,json=delta3h,proto3" json:"delta_3h,omitempty"`
+	Delta_6H    float64                `protobuf:"fixed64,5,opt,name=delta_6h,json=delta6h,proto3" json:"delta_6h,omitempty"`
+	Delta_12H   float64                `protobuf:"fixed64,6,opt,name=delta_12h,json=delta12h,proto3" json:"delta_12h,omitempty"`
+	Delta_24H   float64                `protobuf:"fixed64,7,opt,name=delta_24h,json=delta24h,proto3" json:"delta_24h,omitempty"`
+	Trend       string                 `protobuf:"bytes,8,opt,name=trend,proto3" json:"trend,omitempty"`
+	// Hourly readings, oldest first.
+	History       []*PressureReading `protobuf:"bytes,9,rep,name=history,proto3" json:"history,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -122,6 +124,65 @@ func (x *PressureStat) GetTrend() string {
 	return ""
 }
 
+func (x *PressureStat) GetHistory() []*PressureReading {
+	if x != nil {
+		return x.History
+	}
+	return nil
+}
+
+type PressureReading struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Time          *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=time,proto3" json:"time,omitempty"`
+	PressureMb    float64                `protobuf:"fixed64,2,opt,name=pressure_mb,json=pressureMb,proto3" json:"pressure_mb,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PressureReading) Reset() {
+	*x = PressureReading{}
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PressureReading) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PressureReading) ProtoMessage() {}
+
+func (x *PressureReading) ProtoReflect() protoreflect.Message {
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PressureReading.ProtoReflect.Descriptor instead.
+func (*PressureReading) Descriptor() ([]byte, []int) {
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *PressureReading) GetTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.Time
+	}
+	return nil
+}
+
+func (x *PressureReading) GetPressureMb() float64 {
+	if x != nil {
+		return x.PressureMb
+	}
+	return 0
+}
+
 type Weather struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	LocationId           string                 `protobuf:"bytes,1,opt,name=location_id,json=locationId,proto3" json:"location_id,omitempty"`
@@ -139,7 +200,7 @@ type Weather struct {
 
 func (x *Weather) Reset() {
 	*x = Weather{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[1]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -151,7 +212,7 @@ func (x *Weather) String() string {
 func (*Weather) ProtoMessage() {}
 
 func (x *Weather) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[1]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -164,7 +225,7 @@ func (x *Weather) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Weather.ProtoReflect.Descriptor instead.
 func (*Weather) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{1}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Weather) GetLocationId() string {
@@ -238,7 +299,7 @@ type GetAllPressureStatsRequest struct {
 
 func (x *GetAllPressureStatsRequest) Reset() {
 	*x = GetAllPressureStatsRequest{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[2]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -250,7 +311,7 @@ func (x *GetAllPressureStatsRequest) String() string {
 func (*GetAllPressureStatsRequest) ProtoMessage() {}
 
 func (x *GetAllPressureStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[2]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -263,7 +324,7 @@ func (x *GetAllPressureStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllPressureStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetAllPressureStatsRequest) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{2}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{3}
 }
 
 type GetAllPressureStatsResponse struct {
@@ -275,7 +336,7 @@ type GetAllPressureStatsResponse struct {
 
 func (x *GetAllPressureStatsResponse) Reset() {
 	*x = GetAllPressureStatsResponse{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[3]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -287,7 +348,7 @@ func (x *GetAllPressureStatsResponse) String() string {
 func (*GetAllPressureStatsResponse) ProtoMessage() {}
 
 func (x *GetAllPressureStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[3]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -300,7 +361,7 @@ func (x *GetAllPressureStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllPressureStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetAllPressureStatsResponse) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{3}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetAllPressureStatsResponse) GetStats() []*PressureStat {
@@ -319,7 +380,7 @@ type GetPressureStatsRequest struct {
 
 func (x *GetPressureStatsRequest) Reset() {
 	*x = GetPressureStatsRequest{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[4]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -331,7 +392,7 @@ func (x *GetPressureStatsRequest) String() string {
 func (*GetPressureStatsRequest) ProtoMessage() {}
 
 func (x *GetPressureStatsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[4]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -344,7 +405,7 @@ func (x *GetPressureStatsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPressureStatsRequest.ProtoReflect.Descriptor instead.
 func (*GetPressureStatsRequest) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{4}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetPressureStatsRequest) GetLocationId() string {
@@ -363,7 +424,7 @@ type GetPressureStatsResponse struct {
 
 func (x *GetPressureStatsResponse) Reset() {
 	*x = GetPressureStatsResponse{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[5]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +436,7 @@ func (x *GetPressureStatsResponse) String() string {
 func (*GetPressureStatsResponse) ProtoMessage() {}
 
 func (x *GetPressureStatsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[5]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +449,7 @@ func (x *GetPressureStatsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPressureStatsResponse.ProtoReflect.Descriptor instead.
 func (*GetPressureStatsResponse) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{5}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetPressureStatsResponse) GetStat() *PressureStat {
@@ -406,7 +467,7 @@ type GetAllLastWeatherRequest struct {
 
 func (x *GetAllLastWeatherRequest) Reset() {
 	*x = GetAllLastWeatherRequest{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[6]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -418,7 +479,7 @@ func (x *GetAllLastWeatherRequest) String() string {
 func (*GetAllLastWeatherRequest) ProtoMessage() {}
 
 func (x *GetAllLastWeatherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[6]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -431,7 +492,7 @@ func (x *GetAllLastWeatherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllLastWeatherRequest.ProtoReflect.Descriptor instead.
 func (*GetAllLastWeatherRequest) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{6}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{7}
 }
 
 type GetAllLastWeatherResponse struct {
@@ -443,7 +504,7 @@ type GetAllLastWeatherResponse struct {
 
 func (x *GetAllLastWeatherResponse) Reset() {
 	*x = GetAllLastWeatherResponse{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[7]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -455,7 +516,7 @@ func (x *GetAllLastWeatherResponse) String() string {
 func (*GetAllLastWeatherResponse) ProtoMessage() {}
 
 func (x *GetAllLastWeatherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[7]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -468,7 +529,7 @@ func (x *GetAllLastWeatherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllLastWeatherResponse.ProtoReflect.Descriptor instead.
 func (*GetAllLastWeatherResponse) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{7}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetAllLastWeatherResponse) GetWeather() []*Weather {
@@ -487,7 +548,7 @@ type GetLastWeatherRequest struct {
 
 func (x *GetLastWeatherRequest) Reset() {
 	*x = GetLastWeatherRequest{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[8]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -499,7 +560,7 @@ func (x *GetLastWeatherRequest) String() string {
 func (*GetLastWeatherRequest) ProtoMessage() {}
 
 func (x *GetLastWeatherRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[8]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -512,7 +573,7 @@ func (x *GetLastWeatherRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLastWeatherRequest.ProtoReflect.Descriptor instead.
 func (*GetLastWeatherRequest) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{8}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetLastWeatherRequest) GetLocationId() string {
@@ -531,7 +592,7 @@ type GetLastWeatherResponse struct {
 
 func (x *GetLastWeatherResponse) Reset() {
 	*x = GetLastWeatherResponse{}
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[9]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -543,7 +604,7 @@ func (x *GetLastWeatherResponse) String() string {
 func (*GetLastWeatherResponse) ProtoMessage() {}
 
 func (x *GetLastWeatherResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[9]
+	mi := &file_weather_provider_v1_weather_provider_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -556,7 +617,7 @@ func (x *GetLastWeatherResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLastWeatherResponse.ProtoReflect.Descriptor instead.
 func (*GetLastWeatherResponse) Descriptor() ([]byte, []int) {
-	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{9}
+	return file_weather_provider_v1_weather_provider_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetLastWeatherResponse) GetWeather() *Weather {
@@ -570,7 +631,7 @@ var File_weather_provider_v1_weather_provider_proto protoreflect.FileDescriptor
 
 const file_weather_provider_v1_weather_provider_proto_rawDesc = "" +
 	"\n" +
-	"*weather-provider/v1/weather_provider.proto\x12\x13weather_provider.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8f\x02\n" +
+	"*weather-provider/v1/weather_provider.proto\x12\x13weather_provider.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcf\x02\n" +
 	"\fPressureStat\x12\x1f\n" +
 	"\vlocation_id\x18\x01 \x01(\tR\n" +
 	"locationId\x12=\n" +
@@ -580,7 +641,12 @@ const file_weather_provider_v1_weather_provider_proto_rawDesc = "" +
 	"\bdelta_6h\x18\x05 \x01(\x01R\adelta6h\x12\x1b\n" +
 	"\tdelta_12h\x18\x06 \x01(\x01R\bdelta12h\x12\x1b\n" +
 	"\tdelta_24h\x18\a \x01(\x01R\bdelta24h\x12\x14\n" +
-	"\x05trend\x18\b \x01(\tR\x05trend\"\xd8\x02\n" +
+	"\x05trend\x18\b \x01(\tR\x05trend\x12>\n" +
+	"\ahistory\x18\t \x03(\v2$.weather_provider.v1.PressureReadingR\ahistory\"b\n" +
+	"\x0fPressureReading\x12.\n" +
+	"\x04time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12\x1f\n" +
+	"\vpressure_mb\x18\x02 \x01(\x01R\n" +
+	"pressureMb\"\xd8\x02\n" +
 	"\aWeather\x12\x1f\n" +
 	"\vlocation_id\x18\x01 \x01(\tR\n" +
 	"locationId\x12=\n" +
@@ -628,40 +694,43 @@ func file_weather_provider_v1_weather_provider_proto_rawDescGZIP() []byte {
 	return file_weather_provider_v1_weather_provider_proto_rawDescData
 }
 
-var file_weather_provider_v1_weather_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_weather_provider_v1_weather_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_weather_provider_v1_weather_provider_proto_goTypes = []any{
 	(*PressureStat)(nil),                // 0: weather_provider.v1.PressureStat
-	(*Weather)(nil),                     // 1: weather_provider.v1.Weather
-	(*GetAllPressureStatsRequest)(nil),  // 2: weather_provider.v1.GetAllPressureStatsRequest
-	(*GetAllPressureStatsResponse)(nil), // 3: weather_provider.v1.GetAllPressureStatsResponse
-	(*GetPressureStatsRequest)(nil),     // 4: weather_provider.v1.GetPressureStatsRequest
-	(*GetPressureStatsResponse)(nil),    // 5: weather_provider.v1.GetPressureStatsResponse
-	(*GetAllLastWeatherRequest)(nil),    // 6: weather_provider.v1.GetAllLastWeatherRequest
-	(*GetAllLastWeatherResponse)(nil),   // 7: weather_provider.v1.GetAllLastWeatherResponse
-	(*GetLastWeatherRequest)(nil),       // 8: weather_provider.v1.GetLastWeatherRequest
-	(*GetLastWeatherResponse)(nil),      // 9: weather_provider.v1.GetLastWeatherResponse
-	(*timestamppb.Timestamp)(nil),       // 10: google.protobuf.Timestamp
+	(*PressureReading)(nil),             // 1: weather_provider.v1.PressureReading
+	(*Weather)(nil),                     // 2: weather_provider.v1.Weather
+	(*GetAllPressureStatsRequest)(nil),  // 3: weather_provider.v1.GetAllPressureStatsRequest
+	(*GetAllPressureStatsResponse)(nil), // 4: weather_provider.v1.GetAllPressureStatsResponse
+	(*GetPressureStatsRequest)(nil),     // 5: weather_provider.v1.GetPressureStatsRequest
+	(*GetPressureStatsResponse)(nil),    // 6: weather_provider.v1.GetPressureStatsResponse
+	(*GetAllLastWeatherRequest)(nil),    // 7: weather_provider.v1.GetAllLastWeatherRequest
+	(*GetAllLastWeatherResponse)(nil),   // 8: weather_provider.v1.GetAllLastWeatherResponse
+	(*GetLastWeatherRequest)(nil),       // 9: weather_provider.v1.GetLastWeatherRequest
+	(*GetLastWeatherResponse)(nil),      // 10: weather_provider.v1.GetLastWeatherResponse
+	(*timestamppb.Timestamp)(nil),       // 11: google.protobuf.Timestamp
 }
 var file_weather_provider_v1_weather_provider_proto_depIdxs = []int32{
-	10, // 0: weather_provider.v1.PressureStat.last_updated:type_name -> google.protobuf.Timestamp
-	10, // 1: weather_provider.v1.Weather.last_updated:type_name -> google.protobuf.Timestamp
-	0,  // 2: weather_provider.v1.GetAllPressureStatsResponse.stats:type_name -> weather_provider.v1.PressureStat
-	0,  // 3: weather_provider.v1.GetPressureStatsResponse.stat:type_name -> weather_provider.v1.PressureStat
-	1,  // 4: weather_provider.v1.GetAllLastWeatherResponse.weather:type_name -> weather_provider.v1.Weather
-	1,  // 5: weather_provider.v1.GetLastWeatherResponse.weather:type_name -> weather_provider.v1.Weather
-	2,  // 6: weather_provider.v1.PressureStatsService.GetAllPressureStats:input_type -> weather_provider.v1.GetAllPressureStatsRequest
-	4,  // 7: weather_provider.v1.PressureStatsService.GetPressureStats:input_type -> weather_provider.v1.GetPressureStatsRequest
-	6,  // 8: weather_provider.v1.PressureStatsService.GetAllLastWeather:input_type -> weather_provider.v1.GetAllLastWeatherRequest
-	8,  // 9: weather_provider.v1.PressureStatsService.GetLastWeather:input_type -> weather_provider.v1.GetLastWeatherRequest
-	3,  // 10: weather_provider.v1.PressureStatsService.GetAllPressureStats:output_type -> weather_provider.v1.GetAllPressureStatsResponse
-	5,  // 11: weather_provider.v1.PressureStatsService.GetPressureStats:output_type -> weather_provider.v1.GetPressureStatsResponse
-	7,  // 12: weather_provider.v1.PressureStatsService.GetAllLastWeather:output_type -> weather_provider.v1.GetAllLastWeatherResponse
-	9,  // 13: weather_provider.v1.PressureStatsService.GetLastWeather:output_type -> weather_provider.v1.GetLastWeatherResponse
-	10, // [10:14] is the sub-list for method output_type
-	6,  // [6:10] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	11, // 0: weather_provider.v1.PressureStat.last_updated:type_name -> google.protobuf.Timestamp
+	1,  // 1: weather_provider.v1.PressureStat.history:type_name -> weather_provider.v1.PressureReading
+	11, // 2: weather_provider.v1.PressureReading.time:type_name -> google.protobuf.Timestamp
+	11, // 3: weather_provider.v1.Weather.last_updated:type_name -> google.protobuf.Timestamp
+	0,  // 4: weather_provider.v1.GetAllPressureStatsResponse.stats:type_name -> weather_provider.v1.PressureStat
+	0,  // 5: weather_provider.v1.GetPressureStatsResponse.stat:type_name -> weather_provider.v1.PressureStat
+	2,  // 6: weather_provider.v1.GetAllLastWeatherResponse.weather:type_name -> weather_provider.v1.Weather
+	2,  // 7: weather_provider.v1.GetLastWeatherResponse.weather:type_name -> weather_provider.v1.Weather
+	3,  // 8: weather_provider.v1.PressureStatsService.GetAllPressureStats:input_type -> weather_provider.v1.GetAllPressureStatsRequest
+	5,  // 9: weather_provider.v1.PressureStatsService.GetPressureStats:input_type -> weather_provider.v1.GetPressureStatsRequest
+	7,  // 10: weather_provider.v1.PressureStatsService.GetAllLastWeather:input_type -> weather_provider.v1.GetAllLastWeatherRequest
+	9,  // 11: weather_provider.v1.PressureStatsService.GetLastWeather:input_type -> weather_provider.v1.GetLastWeatherRequest
+	4,  // 12: weather_provider.v1.PressureStatsService.GetAllPressureStats:output_type -> weather_provider.v1.GetAllPressureStatsResponse
+	6,  // 13: weather_provider.v1.PressureStatsService.GetPressureStats:output_type -> weather_provider.v1.GetPressureStatsResponse
+	8,  // 14: weather_provider.v1.PressureStatsService.GetAllLastWeather:output_type -> weather_provider.v1.GetAllLastWeatherResponse
+	10, // 15: weather_provider.v1.PressureStatsService.GetLastWeather:output_type -> weather_provider.v1.GetLastWeatherResponse
+	12, // [12:16] is the sub-list for method output_type
+	8,  // [8:12] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_weather_provider_v1_weather_provider_proto_init() }
@@ -675,7 +744,7 @@ func file_weather_provider_v1_weather_provider_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_weather_provider_v1_weather_provider_proto_rawDesc), len(file_weather_provider_v1_weather_provider_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

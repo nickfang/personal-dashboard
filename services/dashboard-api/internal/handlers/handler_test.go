@@ -56,6 +56,9 @@ func (m *mockWeatherClient) GetPressureStats(ctx context.Context) ([]*weatherPb.
 			Trend:       "rising",
 			Delta_1H:    0.5,
 			LastUpdated: timestamppb.Now(),
+			History: []*weatherPb.PressureReading{
+				{Time: timestamppb.New(time.Date(2026, 1, 2, 3, 0, 0, 0, time.UTC)), PressureMb: 1012.5},
+			},
 		},
 	}, nil
 }
@@ -225,6 +228,15 @@ func TestDashboardHandler_GetDashboard_ProtojsonFormat(t *testing.T) {
 	}
 	if _, ok := data["delta1h"]; !ok {
 		t.Errorf("Expected camelCase 'delta1h' from protojson, got keys: %v", keys(data))
+	}
+
+	history, ok := data["history"].([]interface{})
+	if !ok || len(history) != 1 {
+		t.Fatalf("Expected one history reading, got %v", data["history"])
+	}
+	reading := history[0].(map[string]interface{})
+	if reading["time"] != "2026-01-02T03:00:00Z" || reading["pressureMb"] != 1012.5 {
+		t.Errorf("Unexpected history reading: %v", reading)
 	}
 }
 

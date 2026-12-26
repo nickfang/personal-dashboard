@@ -2,7 +2,8 @@ package repository
 
 import "time"
 
-const MaxHistoryPoints = 48
+// 60 hourly readings: enough to show a full 48 hours with some to spare.
+const MaxHistoryPoints = 60
 
 type WeatherPoint struct {
 	Location  string    `firestore:"location"`
