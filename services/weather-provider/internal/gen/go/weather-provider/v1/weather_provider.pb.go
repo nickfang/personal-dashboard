@@ -32,7 +32,7 @@ type PressureStat struct {
 	Delta_12H   float64                `protobuf:"fixed64,6,opt,name=delta_12h,json=delta12h,proto3" json:"delta_12h,omitempty"`
 	Delta_24H   float64                `protobuf:"fixed64,7,opt,name=delta_24h,json=delta24h,proto3" json:"delta_24h,omitempty"`
 	Trend       string                 `protobuf:"bytes,8,opt,name=trend,proto3" json:"trend,omitempty"`
-	// Hourly readings, oldest first. The collector keeps the last 48.
+	// Hourly readings, oldest first.
 	History       []*PressureReading `protobuf:"bytes,9,rep,name=history,proto3" json:"history,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
