@@ -44,10 +44,17 @@ type PressureStats struct {
 	Trend     string    `firestore:"trend"`
 }
 
+// PressureReading is the part of weather-collector's PressurePoint we serve.
+type PressureReading struct {
+	Timestamp  time.Time `firestore:"timestamp"`
+	PressureMb float64   `firestore:"pressure_mb"`
+}
+
 type PressureCacheDoc struct {
-	LocationID  string        `firestore:"-"` // Not in doc, but we use doc.ID
-	LastUpdated time.Time     `firestore:"last_updated"`
-	Analysis    PressureStats `firestore:"analysis"`
+	LocationID  string            `firestore:"-"` // Not in doc, but we use doc.ID
+	LastUpdated time.Time         `firestore:"last_updated"`
+	Analysis    PressureStats     `firestore:"analysis"`
+	History     []PressureReading `firestore:"history"` // oldest first
 }
 
 type WeatherCacheDoc struct {

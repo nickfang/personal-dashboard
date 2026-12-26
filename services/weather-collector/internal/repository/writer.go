@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"cloud.google.com/go/firestore"
 	"github.com/nickfang/personal-dashboard/services/shared"
@@ -75,14 +76,27 @@ func getUpdatedCacheDoc(cacheRef *firestore.DocumentRef, wp *WeatherPoint, tx *f
 		DewpointC:       wp.DewpointC,
 		DewpointF:       wp.DewpointF,
 	}
-	cache.History = append(cache.History, newPoint)
-	if len(cache.History) > MaxHistoryPoints {
-		cache.History = cache.History[len(cache.History)-MaxHistoryPoints:]
-	}
+	cache.History = addToHistory(cache.History, newPoint)
 
 	cache.LastUpdated = wp.Timestamp
 	cache.CurrentValue = *wp
 	cache.Analysis = analyze(cache.History)
 
 	return cache, nil
+}
+
+// addToHistory adds the point as the newest reading and keeps the last
+// MaxHistoryPoints. The collector runs hourly, so a second point in the same
+// hour comes from a retried run: it replaces the earlier one.
+func addToHistory(history []PressurePoint, point PressurePoint) []PressurePoint {
+	last := len(history) - 1
+	if last >= 0 && history[last].TimeStamp.Truncate(time.Hour).Equal(point.TimeStamp.Truncate(time.Hour)) {
+		history[last] = point
+	} else {
+		history = append(history, point)
+	}
+	if len(history) > MaxHistoryPoints {
+		history = history[len(history)-MaxHistoryPoints:]
+	}
+	return history
 }

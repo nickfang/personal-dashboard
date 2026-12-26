@@ -123,6 +123,13 @@ func mapToProtoPressureStat(doc *repository.PressureCacheDoc) *pb.PressureStat {
 		stat.Delta_24H = *doc.Analysis.Delta24h
 	}
 
+	for _, reading := range doc.History {
+		stat.History = append(stat.History, &pb.PressureReading{
+			Time:       timestamppb.New(reading.Timestamp),
+			PressureMb: reading.PressureMb,
+		})
+	}
+
 	return stat
 }
 
